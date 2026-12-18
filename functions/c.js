@@ -17,7 +17,7 @@ export function page(search) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="https://coda.jaybulb.com/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://coda.jaybulb.com/og.png?v=2"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/brand/tokens.css">
 <style>
 :root{--ink:#15161a;--bg:#fff;--muted:#6e6e73}
