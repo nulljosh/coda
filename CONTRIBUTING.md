@@ -1,22 +1,24 @@
-# Contributing to quotestreak
+# Contributing to Coda
 
 ## Setup
 
 ```
-git clone https://github.com/nulljosh/labs.git
-cd quotestreak
-open Package.swift   # or the .xcodeproj/.xcworkspace, if present
+git clone https://github.com/nulljosh/coda.git
+cd coda
+open ios/Quotable.xcodeproj   # native apps; the web game needs no install
 ```
 
 ## Run
 
-Build and run from Xcode, or `swift run` for CLI targets.
+Web: `sh scripts/build-site.sh && npx wrangler pages dev dist`. Native apps: build from Xcode.
 
 ## Test
 
 ```
-swift test
+for t in *.test.js; do node $t; done
 ```
+
+CI runs `node --test` and checks the README's file references.
 
 ## Making a change
 
