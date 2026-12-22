@@ -69,18 +69,28 @@ struct ContentView: View {
                 if phase == .over { duel?.finish(score: game.score) }
                 if phase == .menu { duel?.close(); duel = nil }
             }
+            // On iPhone and iPad the three buttons sit in a bottom bar, as on the web (style.css .bottomnav); a Mac keeps them in its toolbar.
+            #if os(macOS)
+            .toolbarBackground(.ultraThinMaterial, for: .windowToolbar)   // the moving backdrop shows through the bar
             .toolbar {
+                if game.phase != .playing { ToolbarItemGroup(placement: .primaryAction) { boardButton; accountButton; settingsButton } }
+            }
+            #else
+            .safeAreaInset(edge: .bottom) {
                 if game.phase != .playing {
-                    ToolbarItem(placement: .primaryAction) {
-                        Button { showBoard = true } label: { Label("Leaderboard", systemImage: "list.number") }
+                    HStack {
+                        boardButton.frame(maxWidth: .infinity, minHeight: 44)
+                        accountButton.frame(maxWidth: .infinity, minHeight: 44)
+                        settingsButton.frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    ToolbarItem(placement: .primaryAction) {
-                        Button { showAccount = true } label: { Label("Account", systemImage: "person.crop.circle") }
-                    }
-                    ToolbarItem(placement: .primaryAction) {
-                        Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }
-                    }
+                    .labelStyle(.iconOnly)
+                    .font(.title3)
+                    .padding(.vertical, 4)
+                    .background(.bar)
                 }
+            }
+            #endif
+            .toolbar {
                 if game.phase == .playing {
                     if let duel {
                         ToolbarItem(placement: .primaryAction) {
@@ -104,6 +114,10 @@ struct ContentView: View {
 }
 
 private extension ContentView {
+    var boardButton: some View { Button { showBoard = true } label: { Label("Leaderboard", systemImage: "list.number") } }
+    var accountButton: some View { Button { showAccount = true } label: { Label("Account", systemImage: "person.crop.circle") } }
+    var settingsButton: some View { Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") } }
+
     /// A Siri or Shortcuts launch: start what it asked for once, then clear it.
     func takeLaunch() {
         guard launch == "speed" else { return }
