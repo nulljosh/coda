@@ -5,6 +5,7 @@
 .DS_Store
 .asc/web-review/
 dist/
+.wrangler/
 .build/
 .asc/*.log
 app.py

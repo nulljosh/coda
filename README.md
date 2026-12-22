@@ -1,6 +1,6 @@
 <img src="icon.svg" width="80" height="80" alt="Coda icon">
 
-![version](https://img.shields.io/badge/version-100.0.0-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-iOS%201.3.2-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 Here's the line. Name the movie.
 
