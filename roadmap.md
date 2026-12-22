@@ -164,3 +164,9 @@ from `game.js` at game over.
 
 ## Ingested 2026-12-07
 - [ ] (Note "Quotestreak") Improve the menu UI. Screenshot of the home menu: three text pickers (genres, decades, difficulty) over Play, Speed Round and Live duel, all different widths. notes/attachments/2026-12-07/23960-1.png
+
+## Ingested 2026-12-22
+- [ ] (Note "Coda") Needs splash screen.
+- [ ] (Note "Coda") Game should get more difficult as it goes.
+- [ ] (Note "Coda") Top right corner buttons should be bottom nav.
+- [ ] (Note "Coda") Landing page needs refresh.
