@@ -35,6 +35,10 @@ struct ContentView: View {
             .navigationTitle("Coda")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
+            #elseif os(macOS)
+            // A translucent window bar: the poster wall and scrolled text show through, blurred.
+            .toolbarBackground(.ultraThinMaterial, for: .windowToolbar)
+            .toolbarBackground(.visible, for: .windowToolbar)
             #endif
             #if DEBUG
             // Store screenshots: `-shot question|reveal|speed` opens straight onto that screen.
