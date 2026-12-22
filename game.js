@@ -118,6 +118,7 @@ function startGame(speed) {
   if (mode !== 'classic') pool = Modes.pool(mode, pool, quotes);
   if (!pool.length) pool = Modes.pool(mode, shuffle(quotes), quotes);
   if (window.quotableFamily) pool = pool.filter(Family.ok).length ? pool.filter(Family.ok) : shuffle(quotes.filter(Family.ok));  // v60
+  if (mode === 'classic') pool = Difficulty.ramp(pool, stats);  // gets harder as it goes; the fixed lists below keep their order
   if (challenge) pool = [...challenge.quotes].reverse();  // nextQuestion pops from the end
   if (duel?.quotes) pool = [...duel.quotes].reverse();
   updateStats();
