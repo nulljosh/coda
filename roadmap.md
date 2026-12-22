@@ -169,4 +169,4 @@ from `game.js` at game over.
 - [ ] (Note "Coda") Needs splash screen.
 - [ ] (Note "Coda") Game should get more difficult as it goes.
 - [ ] (Note "Coda") Top right corner buttons should be bottom nav.
-- [ ] (Note "Coda") Landing page needs refresh.
+- [x] (Note "Coda") Landing page needs refresh.
