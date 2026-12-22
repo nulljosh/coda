@@ -140,6 +140,8 @@ select {
   cursor: pointer;
   font-family: inherit;
 }
+/* the home menu's pickers and mode buttons share one width, so Genre, Decade, Difficulty, Play, Speed Round and Live duel line up instead of sizing to their own labels */
+#mode-select select, #mode-select > button { display: block; box-sizing: border-box; width: 100%; margin: 6px 0; }
 /* secondary actions: an outline, so Play (or Play Again) stays the one bright button */
 #start-speed, #start-daily, #lb-btn, #share, #lb-btn-end, #lb-close, #daily-back, #hint-btn, #auth-apple, #auth-logout, #auth-signup, #auth-forgot, #account-close, #challenge-btn, #start-duel, #duel-cancel, #badges-btn, #badges-back, #stats-btn, #stats-back, #watch-back, #season-btn, #season-back, #start-pass, #pass-back, #start-party, #start-pack, #pack-back, #start-library, #library-back, #start-offline, #offline-back, #offline-clear, #transfer-copy, #transfer-no, #player-add, #start-submit, #submit-back, #start-recent, #start-season, #start-sports, #start-speeches, #start-standup, #pack-submit, .library-list button, #start-watchlist, #watchlist-back, #stats-back, #year-btn, #year-back, #watchlist-copy, .champ-match button.secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--accent-deep); }
 button:active { transform: scale(0.96); }

@@ -58,7 +58,12 @@ final class Game {
         let byDecade = decade.map { d in byGenre.filter { $0.year.map { $0 / 10 * 10 } == d } } ?? byGenre
         let byLevel = level.map { l in byDecade.filter { $0.level(stats) == l } } ?? byDecade
         let filtered = !byLevel.isEmpty ? byLevel : byDecade.isEmpty ? byGenre : byDecade  // an empty pairing plays the genre
+        // Gets harder as it goes: popLast deals the easiest line first, so sort hardest first (mirrors difficulty.js ramp).
+        let rank = ["easy": 0, "medium": 1, "hard": 2]
         pool = filtered.shuffled()
+            .map { (quote: $0, rank: rank[$0.level(stats)] ?? 1) }
+            .sorted { $0.rank > $1.rank }
+            .map { $0.quote }
         phase = .playing
         nextQuestion()
         SharedStore.sync(score: score, streak: streak, highScore: highScore, phase: phase)

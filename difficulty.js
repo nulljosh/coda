@@ -16,6 +16,14 @@
     }
     return q.source ? 'medium' : 'easy';
   }
-  const api = { qid, level };
+  // Play order for a round: game.js pops the pool from the end, so the hardest lines go first here
+  // and the easiest are dealt first. Lines of one level keep their shuffled order.
+  const rank = { easy: 0, medium: 1, hard: 2 };
+  function ramp(list, stats) {
+    return list.map(q => ({ q, r: rank[level(q, stats)] }))
+      .sort((a, b) => b.r - a.r)
+      .map(x => x.q);
+  }
+  const api = { qid, level, ramp };
   if (typeof module !== 'undefined') module.exports = api; else root.Difficulty = api;
 })(this);

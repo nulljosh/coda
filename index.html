@@ -25,7 +25,11 @@
 <link rel="stylesheet" href="kit-tokens.css">
 <link rel="stylesheet" href="kit.css">
 <style>
-body { font-family: var(--font); }
+body { font-family: var(--font-brand); }
+.closing { border-top: 1px solid var(--line); }
+.closing img { display: block; margin: 0 auto var(--sp-5); }
+/* nine cells in two columns: the eighth sits above an empty half, so it keeps its rule */
+@media (min-width: 601px) and (max-width: 900px) { .cell:nth-child(8) { border-bottom: 1px solid var(--band-line); } }
 .btn-solid, .btn-solid:hover { color: #15161a; }
 .stage iframe { display: block; width: 100%; height: 100%; border: 0; background: #0f1013; }
 .foot { --scene-ink: #e0a800; }
@@ -78,6 +82,9 @@ body { font-family: var(--font); }
     <article class="cell reveal"><p class="label">Speed</p><h3>Speed round</h3><p>Ten seconds a question. The faster you answer, the bigger the multiplier.</p></article>
     <article class="cell reveal"><p class="label">Friends</p><h3>Play with friends</h3><p>Send a challenge link, duel live, or watch a duel. Friends get their own leaderboard.</p></article>
     <article class="cell reveal"><p class="label">Party</p><h3>Party on a big screen</h3><p>Everyone answers on their own phone. No app needed, just the browser.</p></article>
+    <article class="cell reveal"><p class="label">Packs</p><h3>Make a pack</h3><p>Your own lines, family sayings and all. Share the link and anyone can play it.</p></article>
+    <article class="cell reveal"><p class="label">Family</p><h3>Family mode</h3><p>Turn it on for kid-safe lines, checked by film and game ratings and a word list.</p></article>
+    <article class="cell reveal"><p class="label">Languages</p><h3>Twenty languages</h3><p>The web game's menus and buttons in yours, with screen reader and keyboard play built in.</p></article>
     <article class="cell reveal"><p class="label">Quip</p><h3>Badges and stats</h3><p>Forty-seven badges drawn around Quip, your hit rate by genre and decade, and a share card for every game.</p></article>
     <article class="cell reveal"><p class="label">Open</p><h3>Free and open source</h3><p>MIT licensed. No analytics, no tracking. Accounts are optional.</p></article>
   </div>
@@ -93,6 +100,14 @@ body { font-family: var(--font); }
       <div class="reveal"><small>macOS</small><b>Mac</b><p>Universal binary. Apple silicon and Intel.</p><a class="btn btn-ghost" href="https://apps.apple.com/us/app/id6804394619?mt=12">App Store</a></div>
       <div class="reveal"><small>Any browser</small><b>Web</b><p>Install it on Windows, Linux or Android from the address bar.</p><a class="btn btn-ghost" href="/play.html">Play</a></div>
     </div>
+  </div>
+</section>
+
+<section class="sec closing">
+  <div class="wrap center reveal">
+    <picture><source srcset="brand/quip-cheer-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/quip-cheer.svg" alt="" width="160" height="160" loading="lazy"></picture>
+    <h2>Think you know every line?</h2>
+    <div class="cta"><a class="btn btn-solid" href="/play.html">Play in the browser</a></div>
   </div>
 </section>
 </main>

@@ -93,6 +93,17 @@ check(Quote(quote: "a", answer: "x", options: ["x"], genre: "g", type: .movie, y
 let hardOne = quotes[0]
 check(hardOne.level([hardOne.qid: (plays: 20, correct: 2)]) == "hard", "a 10% hit rate should be hard")
 
+// Classic rounds get harder as they go: the hardest line is dealt last (popLast deals from the end).
+let hardLine = Quote(quote: "ramp hard line", answer: "x", options: ["x", "y"], genre: "g", type: .movie, year: nil, art: nil, source: "s")
+let easyLine = Quote(quote: "ramp easy line", answer: "x", options: ["x", "y"], genre: "g", type: .movie, year: nil, art: nil, source: nil)
+let easyTwo = Quote(quote: "ramp easy line two", answer: "x", options: ["x", "y"], genre: "g", type: .movie, year: nil, art: nil, source: nil)
+let climb = Game(quotes: [hardLine, easyLine, easyTwo])
+climb.stats = [hardLine.qid: (plays: 20, correct: 2)]
+climb.start(genre: nil, speed: false)
+var dealt: [String] = []
+while let q = climb.current { dealt.append(q.quote); climb.choose(q.answer); climb.nextQuestion() }
+check(dealt.count == 3 && dealt.last == hardLine.quote && dealt.first != hardLine.quote, "classic round is not hardest-last: \(dealt)")
+
 // Handoff: a game handed to another device resumes at the same question, score and streak.
 let phone = Game(quotes: quotes)
 phone.start(genre: nil, speed: false)
