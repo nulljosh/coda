@@ -69,18 +69,25 @@ struct ContentView: View {
                 if phase == .over { duel?.finish(score: game.score) }
                 if phase == .menu { duel?.close(); duel = nil }
             }
-            .toolbar {
+            // Leaderboard, account and settings sit in a bottom bar, as on the web (style.css .bottomnav).
+            .safeAreaInset(edge: .bottom) {
                 if game.phase != .playing {
-                    ToolbarItem(placement: .primaryAction) {
+                    HStack {
                         Button { showBoard = true } label: { Label("Leaderboard", systemImage: "list.number") }
-                    }
-                    ToolbarItem(placement: .primaryAction) {
+                        Spacer()
                         Button { showAccount = true } label: { Label("Account", systemImage: "person.crop.circle") }
-                    }
-                    ToolbarItem(placement: .primaryAction) {
+                        Spacer()
                         Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }
                     }
+                    .labelStyle(.iconOnly)
+                    .font(.title3)
+                    .padding(.horizontal, 28)
+                    .padding(.vertical, 10)
+                    .frame(maxWidth: .infinity)
+                    .background(.bar)
                 }
+            }
+            .toolbar {
                 if game.phase == .playing {
                     if let duel {
                         ToolbarItem(placement: .primaryAction) {
