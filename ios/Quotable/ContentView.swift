@@ -29,7 +29,12 @@ struct ContentView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background { Backdrop(quotes: game.quotes, paused: game.phase == .playing && game.speedMode).ignoresSafeArea() }
+            #if os(macOS)
+            // Ground runs under the toolbar too, so its Liquid Glass bar is translucent, not a solid strip.
+            .background { Theme.canvas.ignoresSafeArea() }
+            #else
             .background(Theme.canvas)
+            #endif
             .font(.quip(.body))
             .tint(Theme.accentStroke)   // the genre picker and toolbar, not system blue
             .navigationTitle("Coda")
