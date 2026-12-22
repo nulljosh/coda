@@ -75,6 +75,24 @@ body {
   justify-content: center;
   justify-content: safe center;  /* tall panels (timelines, long quotes) start at the top instead of overflowing out of reach */
 }
+/* Sign in and settings live in a bottom bar, not the top corner. The padding keeps the last line of a panel clear of it. */
+.wrap { padding-bottom: 88px; }
+.bottomnav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 28px calc(10px + env(safe-area-inset-bottom));
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 520px) {
+  .bottomnav { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+}
 .panel {
   background: var(--panel);
   border-radius: 16px;
