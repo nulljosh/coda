@@ -4,7 +4,7 @@ How Coda makes money. The company plan is `REVENUE.md` in the Code root; the led
 
 ## Price and rail
 
-Free on iPhone, iPad, Mac and the web (ASC 6804394619). The store listing still says Quotestreak until 1.3.0 clears review. No ads, no banner, no in-app purchase, nothing charged.
+Free on iPhone, iPad, Mac and the web (ASC 6804394619). The live store listing reads Coda (iPhone 1.3.2 and Mac 1.3.1, checked in App Store Connect 2026-12-22). No ads, no banner, no in-app purchase, nothing charged.
 
 ## What is actually sold
 
