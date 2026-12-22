@@ -67,7 +67,7 @@ Self-check (no XCTest, no framework):
 node scripts/daily-expect.mjs > /tmp/daily.json && swiftc -o /tmp/quotablecheck ios/Quotable/Quote.swift ios/Quotable/Game.swift ios/Quotable/SharedStore.swift ios/Quotable/Daily.swift ios/Quotable/ChallengeLink.swift ios/Checks/main.swift && /tmp/quotablecheck quotes.json /tmp/daily.json
 ```
 
-It checks that the Swift Daily Quote matches `daily.js` day for day, and validates the whole quote bank (4 unique options, answer present, no duplicate quotes, movies have years) and the scoring paths (streaks, the speed multiplier, timeout-as-miss).
+It checks that the Swift Daily Quote matches `daily.js` day for day, and validates the whole quote bank (4 unique options, answer present, no duplicate quotes, movies have years) and the scoring paths (streaks, the speed multiplier, timeout-as-miss). `swift.test.js` builds and runs the same check on Linux CI, with a stand-in for `SharedStore.swift` (no iCloud there); it does not build the SwiftUI screens.
 
 ## App Store
 Renamed Quotestreak to **Coda** on 2026-10-19. The store listing (app id `6804394619`, bundle `com.heyitsmejosh.quotable`) still says Quotestreak until 1.3.0 clears review; then probe Coda with asc-name-creator and rename it. The Pages project (`quotestreak`), `quotestreak_*` storage keys, RPCs and tables, and the `quotestreak-duel` Worker keep the old name on purpose: renaming them wipes players' data or breaks the API. quotestreak.jaybulb.com still serves the site. "Quotable", "Quotely", "Quipster", "Recite" and "Cueline" are all taken by other accounts.
