@@ -7,7 +7,7 @@ import json
 import pathlib
 import sys
 
-NAME = "Quotestreak"
+NAME = "Coda Quotes"
 URL = "https://coda.jaybulb.com"
 L = json.loads((pathlib.Path(__file__).parent / "locales.json").read_text())
 
