@@ -2,6 +2,7 @@
 
 # Build artifacts
 .asc/artifacts/
+.asc/runs/
 .DS_Store
 .asc/web-review/
 dist/
