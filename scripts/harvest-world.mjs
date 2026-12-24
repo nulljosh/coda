@@ -7,7 +7,7 @@
 import fs from 'fs';
 import { wait, clean } from './wq.mjs';
 const LANGS = [['fr', 'Q150', 'French'], ['it', 'Q652', 'Italian'], ['de', 'Q188', 'German'], ['es', 'Q1321', 'Spanish'], ['ko', 'Q9176', 'Korean'], ['ja', 'Q5287', 'Japanese']];
-const UA = { 'user-agent': 'quotestreak-harvest/1 (trommatic@icloud.com)', accept: 'application/sparql-results+json' };
+const UA = { 'user-agent': 'quotestreak-harvest/1 (info@jaybulb.com)', accept: 'application/sparql-results+json' };
 const sparql = async (q) => { for (let i = 0; i < 4; i++) { try { const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { headers: UA }); if (r.ok) return (await r.json()).results.bindings; } catch {} await wait(3000 * (i + 1)); } return []; };
 const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 const SKIPHEAD = /^(les citations|citations?|dialogues?|répliques?|zitate|dialoge|frasi|citas|diálogos|incipit|explicit|voir aussi|liens|bibliographie|note|altri progetti|weblinks|enlaces|référence|tagline|slogan|taglines?|cast|interpreti|filminfo|sonstiges|altro)/i;

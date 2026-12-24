@@ -7,7 +7,7 @@
 import fs from 'fs';
 const OUT = new URL('./harvest-tv.json', import.meta.url).pathname;
 const TOP = 10, PER = 2, SEASONS = 4;
-const UA = { 'user-agent': 'quotestreak-harvest/1 (trommatic@icloud.com)' };
+const UA = { 'user-agent': 'quotestreak-harvest/1 (info@jaybulb.com)' };
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 async function get(u) {
   for (let i = 0; i < 4; i++) {

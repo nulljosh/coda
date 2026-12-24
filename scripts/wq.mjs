@@ -1,6 +1,6 @@
 // Shared Wikiquote helpers for the harvest scripts (v7 games onward; the v5 film and v6 TV
 // harvests are one-shot and keep their own copies).
-export const UA = { 'user-agent': 'quotestreak-harvest/1 (trommatic@icloud.com)' };
+export const UA = { 'user-agent': 'quotestreak-harvest/1 (info@jaybulb.com)' };
 export const wait = (ms) => new Promise(r => setTimeout(r, ms));
 export async function get(u) {
   for (let i = 0; i < 4; i++) {

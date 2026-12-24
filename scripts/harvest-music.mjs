@@ -25,7 +25,7 @@ const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').rep
 async function sparql(q) {
   for (let i = 0; i < 4; i++) {
     try {
-      const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { headers: { 'user-agent': 'quotestreak-harvest/1 (trommatic@icloud.com)', accept: 'application/sparql-results+json' } });
+      const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { headers: { 'user-agent': 'quotestreak-harvest/1 (info@jaybulb.com)', accept: 'application/sparql-results+json' } });
       if (r.ok) return (await r.json()).results.bindings;
     } catch {}
     await wait(3000 * (i + 1));
@@ -38,7 +38,7 @@ const id = (u) => u?.split('/').pop();
 // artist field names the line's artist.
 async function infobox(song, artist) {
   for (const title of [`${song} (${artist} song)`, `${song} (song)`, song]) {
-    const r = await fetch('https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=' + encodeURIComponent(title), { headers: { 'user-agent': 'quotestreak-harvest/1 (trommatic@icloud.com)' } }).catch(() => null);
+    const r = await fetch('https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=' + encodeURIComponent(title), { headers: { 'user-agent': 'quotestreak-harvest/1 (info@jaybulb.com)' } }).catch(() => null);
     const wt = r?.ok ? (await r.json()).parse?.wikitext : null;
     await wait(300);
     const box = wt?.match(/\{\{\s*Infobox (?:song|single)([\s\S]*?)\n\}\}/i)?.[1];
@@ -56,7 +56,7 @@ async function infobox(song, artist) {
   return {};
 }
 async function albumYear(title) {
-  const r = await fetch('https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=' + encodeURIComponent(title), { headers: { 'user-agent': 'quotestreak-harvest/1 (trommatic@icloud.com)' } }).catch(() => null);
+  const r = await fetch('https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=' + encodeURIComponent(title), { headers: { 'user-agent': 'quotestreak-harvest/1 (info@jaybulb.com)' } }).catch(() => null);
   const wt = r?.ok ? (await r.json()).parse?.wikitext : null;
   await wait(300);
   return +(wt?.match(/\|[ \t]*released[ \t]*=[ \t]*(.*)/i)?.[1].match(/\b(19|20)\d\d\b/) || [])[0] || 0;
