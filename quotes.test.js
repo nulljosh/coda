@@ -35,6 +35,14 @@ test('every question has the fields nextQuestion() reads', () => {
   }
 });
 
+test('the README, whitepaper and landing page state the real line count', () => {
+  const count = (quotes.length + require('./quotes-more.json').length).toLocaleString('en-US');
+  for (const file of ['README.md', 'WHITEPAPER.md', 'index.html']) {
+    const text = require('node:fs').readFileSync(`${__dirname}/${file}`, 'utf8');
+    assert.ok(text.includes(count), `${file} should say ${count} lines`);
+  }
+});
+
 test('no duplicate quotes', () => {
   const seen = new Set(quotes.map(q => q.quote));
   assert.equal(seen.size, quotes.length, 'the same quote can be asked twice in one run');

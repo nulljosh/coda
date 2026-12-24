@@ -1,15 +1,16 @@
 <img src="icon.svg" width="80" height="80" alt="Coda icon">
 
+# Coda
+
 ![version](https://img.shields.io/badge/version-iOS%201.3.2%20%C2%B7%20Mac%201.3.1-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 Here's the line. Name the movie.
 
 Or the show, the game, the song or the book. 14,434 lines across 16 genres, from the 1930s to now. Dad's idea.
 
-<p>
-<img src="screenshots/web/02-menu.jpg" width="49%">
-<img src="screenshots/web/03-question.jpg" width="49%">
-</p>
+[Play in the browser](https://coda.jaybulb.com/play) · [iPhone and iPad](https://apps.apple.com/us/app/id6804394619) · [Mac](https://apps.apple.com/us/app/id6804394619?mt=12)
+
+<img src="og.png" width="100%" alt="Coda on two phones: a question with four answers, and a right answer with confetti">
 
 ## Features
 
