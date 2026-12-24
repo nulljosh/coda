@@ -314,6 +314,9 @@ private struct RoundView: View {
         if correct { burst = Burst(count: game.streak % 5 == 0 ? 60 : 24) }
         guard correct, let url = game.current?.art else { return }
         flashedArt = url
+        #if DEBUG
+        if UserDefaults.standard.string(forKey: "shot") == "reveal" { return }   // keep the art up for the screenshot
+        #endif
         // Back-to-back correct answers: the previous dismiss is still pending and would
         // cut this flash short, so only the newest one is allowed to clear it.
         flashToken += 1
