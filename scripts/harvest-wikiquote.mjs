@@ -6,7 +6,7 @@
 import fs from 'fs';
 const [FROM, TO] = [+process.argv[2] || 1930, +process.argv[3] || 2024];
 const TOP = 9, PER = 2, OUT = new URL('./harvest.json', import.meta.url).pathname;
-const UA = { 'user-agent': 'quotestreak-harvest/1 (trommatic@icloud.com)' };
+const UA = { 'user-agent': 'quotestreak-harvest/1 (info@jaybulb.com)' };
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 async function api(host, params) {
   const u = `https://${host}/w/api.php?format=json&formatversion=2&` + new URLSearchParams(params);
