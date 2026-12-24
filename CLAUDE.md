@@ -80,7 +80,7 @@ Renamed Quotestreak to **Coda** on 2026-10-19. The store listing (app id `680439
 
 The bundle id `com.heyitsmejosh.quotable` is likewise fixed; it is bound to ASC record 6804394619, and changing it means a new app record, not a rename.
 
-Ship with `asc workflow run ship-ios VERSION:x.y.z` (see `.asc/workflow.json`).
+Ship with `asc workflow run ship-ios VERSION:x.y.z` (see `.asc/workflow.json`). `sh scripts/store-shots.sh` retakes the iPhone, iPad and Mac store screenshots into `screenshots/`; it uploads nothing.
 
 ## Apple TV (v34)
 `tvos/`, a SwiftUI host for party games: `PartyHost.swift` opens a party room (`/duel/party`, the `Party` Durable Object in `duel/worker.js`), shows a code and a QR code, and phones join at `buzz.html` in any browser. The TV deals ten quotes, sends each question's options to the phones, collects buzzes and scores (10 for right, 5 more for the fastest right). Same bundle id as iOS, so it joins the universal purchase. Type sizes come from the tvOS branch of `Theme.quipSize`. There is no tvOS simulator runtime on this Mac; the screens were checked by rendering the views with ImageRenderer.
