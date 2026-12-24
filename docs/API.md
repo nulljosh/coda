@@ -6,7 +6,7 @@ Three surfaces: WebMCP tools that play the game in the visitor's browser, a read
 
 `webmcp.js` registers tools via `window.modelContext` so an agent visiting
 the page can read game state and play, using the same functions the UI
-calls (`game.js`) — no logic is duplicated.
+calls (`game.js`), so no logic is duplicated.
 
 ### Read-only
 
@@ -23,7 +23,7 @@ calls (`game.js`) — no logic is duplicated.
 | `answer_question` | Answers the current question with one of its option strings. |
 | `next_question` | Skips to the next question. |
 
-No tool requires `requiresConfirmation` — nothing here loses user data.
+No tool requires `requiresConfirmation`: nothing here loses user data.
 Worst case for any tool is a restarted or skipped game, which the player
 (or agent) can always start again from the mode-select screen.
 
