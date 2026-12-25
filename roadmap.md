@@ -156,18 +156,12 @@ from `game.js` at game over.
 
 ## Ingested 2026-11-16
 - [ ] (Note "Coda") Is the App Store name still stale?
-- [x] (Coda) GitHub is atrocious: clean it up, and stop letting this happen. Refresh the README.
 - [ ] (Coda) Take new App Store, web and press screenshots. The saved ones still say Quotestreak.
 
 ## Ingested 2026-11-23
 
-- [x] **Coda**: macOS window needs translucent bar (Liquid Glass).
 
 ## Ingested 2026-12-07
-- [x] (Note "Quotestreak") Improve the menu UI. Screenshot of the home menu: three text pickers (genres, decades, difficulty) over Play, Speed Round and Live duel, all different widths. notes/attachments/2026-12-07/23960-1.png
 
 ## Ingested 2026-12-22
 - [ ] (Note "Coda") Needs splash screen.
-- [x] (Note "Coda") Game should get more difficult as it goes.
-- [x] (Note "Coda") Top right corner buttons should be bottom nav.
-- [x] (Note "Coda") Landing page needs refresh.
