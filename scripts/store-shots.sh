@@ -1,11 +1,14 @@
 #!/bin/sh
 # App Store screenshots: builds the apps, opens each screen with `-shot` (ContentView.swift) and saves
 # the set over screenshots/ios and screenshots/mac. It uploads nothing; look at the files, then commit.
-# Run on a Mac: sh scripts/store-shots.sh
+# Run on a Mac: sh scripts/store-shots.sh   Or on a GitHub Mac: gh workflow run shots.yml (artifact "shots").
 # Needs Xcode with an iOS simulator runtime, xcodegen, and screen recording allowed for the terminal.
 set -eu
 cd "$(dirname "$0")/.."
 app_id=com.heyitsmejosh.quotable
+settle=${SHOT_WAIT:-5}   # seconds for a screen to settle; GitHub's Macs are slow, so shots.yml gives them longer
+# pause SHOT: wait for that screen. The speed round's clock runs out at ten, so it is always caught early.
+pause() { if [ "$1" = 04-speed ]; then sleep 5; else sleep "$settle"; fi; }
 tmp=$(mktemp -d)
 sim=
 pid=
@@ -36,10 +39,10 @@ ios_set() {
   xcrun simctl ui "$sim" appearance dark
   xcrun simctl status_bar "$sim" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
   xcrun simctl install "$sim" "$tmp/ios/Build/Products/Debug-iphonesimulator/Coda.app"
-  xcrun simctl launch "$sim" $app_id >/dev/null; sleep 15   # lets the poster wall load once
+  xcrun simctl launch "$sim" $app_id >/dev/null; sleep $((settle * 3))   # lets the poster wall load once
   for shot in 01-menu 02-question 03-reveal 04-speed; do
     xcrun simctl launch --terminate-running-process "$sim" $app_id -shot "${shot#*-}" -AppleLanguages "(en)" >/dev/null
-    sleep 5
+    pause "$shot"
     xcrun simctl io "$sim" screenshot --mask=ignored "$out/$shot.png"
     check "$out/$shot.png" "$3"
   done
@@ -67,7 +70,7 @@ out="$tmp/shots/mac/en-US/desktop"; mkdir -p "$out"
 for shot in 01-menu 02-question 03-reveal 04-speed; do
   "$tmp/mac/Build/Products/Debug/Coda.app/Contents/MacOS/Coda" -shot "${shot#*-}" -AppleLanguages "(en)" -ApplePersistenceIgnoreState YES &
   pid=$!
-  sleep 6
+  pause "$shot"; sleep 1   # a Mac window takes a moment longer to open
   screencapture -x -o -l "$("$tmp/window" "$pid")" "$tmp/window.png"
   kill "$pid"; wait "$pid" 2>/dev/null || true; pid=
   # Through JPEG and back: the store refuses the see-through corners of a window capture.
