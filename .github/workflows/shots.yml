@@ -1,0 +1,34 @@
+# Retakes the App Store pictures on a GitHub Mac: iPhone and iPad on simulators, the Mac app in its own window
+# (artifact "shots"). Nothing goes to Apple. Look at the pictures, then commit them over screenshots/ios and screenshots/mac.
+# Runs by hand (gh workflow run shots.yml), or when the script or this file changes on a branch.
+name: shots
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: [scripts/store-shots.sh, .github/workflows/shots.yml]
+permissions:
+  contents: read
+concurrency: { group: "shots-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  shots:
+    runs-on: macos-26-intel   # the Apple chip machines can wait in line for hours
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: xcodegen
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xg.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Retake the pictures
+        run: |
+          xcodebuild -version; xcrun simctl list devicetypes | grep -E "iPhone 14 Plus|12.9-inch" || true
+          SHOT_WAIT=25 sh scripts/store-shots.sh
+          for f in screenshots/ios/en-US/*/*.png screenshots/mac/en-US/*/*.png; do echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: |
+            screenshots/ios
+            screenshots/mac
