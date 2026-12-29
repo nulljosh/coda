@@ -96,6 +96,9 @@ fetch('quotes.json').then(r => r.json()).then(async data => {
   if (room && /^[A-Za-z]{4}$/.test(room)) openDuel(room.toUpperCase());
   const watch = new URLSearchParams(location.search).get('watch');
   if (watch && /^[A-Za-z]{4}$/.test(watch)) openWatch(watch.toUpperCase());
+}).catch(e => {
+  console.error(e);
+  if (!quotes.length) document.body.insertAdjacentHTML('afterbegin', '<p role="alert" style="text-align:center">Could not load the game. Check your connection and reload.</p>');
 });
 
 function shuffle(arr) {
@@ -415,8 +418,5 @@ window.quotableGetState = () => ({
     quote: current.quote,
     options: current.options,
   } : null,
-}).catch(e => {
-  console.error(e);
-  document.body.insertAdjacentHTML('afterbegin', '<p role="alert" style="text-align:center">Could not load the game. Check your connection and reload.</p>');
 });
 window.quotableGetHighScore = () => parseInt(localStorage.getItem(HIGH_KEY) || '0', 10);
