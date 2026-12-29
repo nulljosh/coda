@@ -58,7 +58,7 @@ jaybulb-api lives in its own folder. The Coda tables are `quotestreak_scores`, `
 
 ## Native
 
-`ios/Quotable/`: `Game.swift` (the loop, headless), `ContentView.swift`, `Quote.swift`, `Theme.swift`, `Account.swift` (jaybulb-api, Keychain refresh token), `AccountViews.swift`. macOS points at the same sources through `macos/project.yml`. `watchos/` reads the iPhone's last game from the App Group. `kmp/` and `tui/` are smaller clients over the same `quotes.json`.
+`ios/Quotable/`: `Game.swift` (the loop, headless), `ContentView.swift`, `Quote.swift`, `Theme.swift`, `Account.swift` (jaybulb-api, Keychain refresh token), `AccountViews.swift`. macOS points at the same sources through `macos/project.yml`. `watchos/` is bundled in the iPhone app (target in `ios/project.yml`); `WatchLink` sends it the score over WatchConnectivity, because an App Group never reaches a watch. `kmp/` and `tui/` are smaller clients over the same `quotes.json`.
 
 ## Gotchas
 
