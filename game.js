@@ -415,5 +415,8 @@ window.quotableGetState = () => ({
     quote: current.quote,
     options: current.options,
   } : null,
+}).catch(e => {
+  console.error(e);
+  document.body.insertAdjacentHTML('afterbegin', '<p role="alert" style="text-align:center">Could not load the game. Check your connection and reload.</p>');
 });
 window.quotableGetHighScore = () => parseInt(localStorage.getItem(HIGH_KEY) || '0', 10);
