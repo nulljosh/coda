@@ -5,7 +5,6 @@ struct ContentView: View {
         TabView {
             DailyPlay()
             StreakGlance()
-            SyncInfoView()
         }
         .tabViewStyle(.verticalPage)
     }

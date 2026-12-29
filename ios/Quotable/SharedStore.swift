@@ -1,11 +1,20 @@
 import Foundation
 
-/// Mirrors game state into the shared App Group container
-/// (`group.com.heyitsmejosh.quotable`) so the watchOS companion can show a
-/// summary without its own network layer — Coda has no backend (see
-/// root CLAUDE.md). Called from `Game.swift` whenever score, streak, or
-/// phase change.
+/// Mirrors game state into the App Group container (`group.com.heyitsmejosh.quotable`)
+/// for the app's extensions on this device. A watch never sees an App Group, so the
+/// app also passes each change to `send`, which `WatchLink` carries across.
+/// Called from `Game.swift` whenever score, streak, or phase change.
 enum SharedStore {
+    /// Set by the iPhone app only; extensions leave it nil.
+    static var send: (([String: Any]) -> Void)?
+    private static let keys = ["shared_score", "shared_streak", "shared_high_score", "shared_phase", "shared_updated_at"]
+
+    /// What was last written, empty before the first round.
+    static func snapshot() -> [String: Any] {
+        guard let defaults else { return [:] }
+        return keys.reduce(into: [:]) { $0[$1] = defaults.object(forKey: $1) }
+    }
+
     private static let suiteName = "group.com.heyitsmejosh.quotable"
     private static var defaults: UserDefaults? { UserDefaults(suiteName: suiteName) }
 
@@ -17,6 +26,7 @@ enum SharedStore {
         defaults.set(highScore, forKey: "shared_high_score")
         defaults.set(label(for: phase), forKey: "shared_phase")
         defaults.set(Date().timeIntervalSince1970, forKey: "shared_updated_at")
+        send?(snapshot())
     }
 
     /// iCloud key-value sync (v69) for players who never sign in: the best score follows their Apple ID

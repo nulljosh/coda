@@ -1,11 +1,20 @@
 import SwiftUI
 
-/// The main watch face: high score, the last round played, and whether a
-/// round is currently in progress on the iPhone. All three numbers are real
-/// fields from `Game.swift` (`score`, `streak`, `highScore`) — nothing here
-/// is invented to fill space.
+/// High score, last score and streak from the iPhone, as `PhoneScore` last stored them.
 struct StreakGlance: View {
-    @State private var summary: CodaSummary = .empty
+    @AppStorage("shared_high_score") private var highScore = 0
+    @AppStorage("shared_score") private var score = 0
+    @AppStorage("shared_streak") private var streak = 0
+    @AppStorage("shared_phase") private var phase = "menu"
+    @AppStorage("shared_updated_at") private var updated = 0.0
+
+    private var statusLine: String {
+        switch phase {
+        case "playing": return "Game in progress"
+        case "over": return "Game over"
+        default: return "Ready to play"
+        }
+    }
 
     var body: some View {
         ScrollView {
@@ -14,9 +23,9 @@ struct StreakGlance: View {
                     .font(.headline)
                     .foregroundStyle(.secondary)
 
-                if summary.hasSynced {
+                if updated > 0 {
                     VStack(spacing: 2) {
-                        Text("\(summary.highScore)")
+                        Text("\(highScore)")
                             .font(.system(size: 40, weight: .bold, design: .rounded))
                             .monospacedDigit()
                         Text("High score").font(.caption).foregroundStyle(.secondary)
@@ -24,27 +33,25 @@ struct StreakGlance: View {
 
                     HStack(spacing: 16) {
                         VStack {
-                            Text("\(summary.score)").font(.title3.bold()).monospacedDigit()
+                            Text("\(score)").font(.title3.bold()).monospacedDigit()
                             Text("Last score").font(.caption2).foregroundStyle(.secondary)
                         }
                         VStack {
-                            Label("\(summary.streak)", systemImage: "flame.fill")
+                            Label("\(streak)", systemImage: "flame.fill")
                                 .font(.title3.bold())
                                 .monospacedDigit()
-                                .foregroundStyle(summary.streak > 0 ? .orange : .secondary)
+                                .foregroundStyle(streak > 0 ? .orange : .secondary)
                             Text("Streak").font(.caption2).foregroundStyle(.secondary)
                         }
                     }
 
-                    Text(summary.statusLine)
+                    Text(statusLine)
                         .font(.caption)
                         .foregroundStyle(.secondary)
 
-                    if let updatedAt = summary.updatedAt {
-                        Text("Synced \(updatedAt, style: .relative) ago")
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                    }
+                    Text("Synced \(Date(timeIntervalSince1970: updated), style: .relative) ago")
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
                 } else {
                     Image(systemName: "iphone.gen3")
                         .font(.system(size: 30))
@@ -54,17 +61,8 @@ struct StreakGlance: View {
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.secondary)
                 }
-
-                Button("Refresh", action: refresh)
-                    .font(.caption2)
-                    .buttonStyle(.bordered)
             }
             .padding(.horizontal, 4)
         }
-        .onAppear(perform: refresh)
-    }
-
-    private func refresh() {
-        summary = WatchAPI.shared.fetchSummary()
     }
 }
