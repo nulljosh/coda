@@ -1,0 +1,61 @@
+/* The footer: a drive-in at night in both themes, then the links on the asphalt. Red and green light up only for wrong and right. */
+.foot { background: #15161a; color: #f5f5f7; }
+.drive { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: clamp(72px, 9vw, 128px) 16px 0; background: #0b0c0f; text-align: center; --scene-paper: #0b0c0f; --scene-ink: #ffcc00; --lot: #15161a; }
+.footer-scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.drive-sub { margin-top: 12px; color: #c9cad1; font-size: 19px; line-height: 28px; text-wrap: balance; }
+/* the screen: a ring of bulbs round a white sheet, on two posts */
+.screen { position: relative; width: min(100%, 760px); margin-top: 120px; padding: 18px; border-radius: 10px; background: #2a2410 radial-gradient(circle, #ffcc00 3px, transparent 3.6px) 0 0 / 18px 18px round; }
+.screen::before, .screen::after { content: ""; position: absolute; top: 100%; z-index: -1; width: 16px; height: 74px; background: #ffcc00; }
+.screen::before { left: 16%; } .screen::after { right: 16%; }
+.quip { position: absolute; right: 7%; bottom: calc(100% - 9px); width: 96px; height: 96px; }
+.sheet { display: flex; align-items: center; justify-content: center; gap: 28px; min-height: 290px; padding: 24px clamp(18px, 4vw, 40px); border-radius: 2px; background: #f7f5ec; color: #15161a; }
+.sheet > img { flex: none; width: 158px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; }
+.sheet > div { min-width: 0; }
+.sheet blockquote { font-size: clamp(24px, 3.6vw, 40px); line-height: 1.14; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.sheet p { margin-top: 12px; font-size: 17px; line-height: 24px; } .sheet p:empty { display: none; }
+.sheet button { min-height: 44px; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 12px; background: #15161a; color: #fff; font: 600 16px var(--font-brand); cursor: pointer; }
+.sheet [hidden] { display: none; }
+.drive.picked .sheet { text-align: left; } .drive.picked .sheet blockquote { font-size: clamp(20px, 2.6vw, 28px); }
+.drive.win .screen { animation: chase .5s linear 5; }
+.drive.win .quip { animation: hop .45s var(--ease-out) 3; }
+@keyframes chase { to { background-position: 18px 18px; } }
+@keyframes hop { 50% { transform: translateY(-18px); } }
+/* the lot: each car is an answer, the licence plate is its name */
+.lot { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, 1120px); margin-top: 88px; }
+.car { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 12px 36px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.car + .car::before { content: ""; position: absolute; left: -2px; bottom: 0; width: 4px; height: 76px; background: #ffcc00; opacity: .5; }
+.car svg { width: min(100%, 210px); overflow: visible; transition: transform var(--motion) var(--ease-out); }
+.car:hover:not([aria-disabled]) svg { transform: translateY(-6px); }
+.car[aria-disabled] { cursor: default; }
+.car:focus-visible { outline-color: #ffcc00; border-radius: 12px; }
+.car .body { fill: #24262d; stroke: #ffcc00; stroke-width: 2.5; }
+.car .win { fill: #0b0c0f; stroke: #ffcc00; stroke-width: 1.5; }
+.car .head { fill: #ffcc00; } .car .lines { fill: none; stroke: #ffcc00; stroke-width: 2.5; } .car .board { fill: #f7f5ec; }
+.car .tail { fill: #7a6410; transition: fill var(--motion-fast); }
+.car:hover:not([aria-disabled]) .tail { fill: #ffcc00; }
+.plate { display: grid; place-items: center; width: min(100%, 190px); min-height: 52px; margin-top: 10px; padding: 6px 12px; border: 3px solid #15161a; outline: 2px solid #f7f5ec; border-radius: 9px; background: #f7f5ec; color: #15161a; font-weight: 700; font-size: 16px; line-height: 19px; text-wrap: balance; }
+.car.right .tail { fill: #34c759; filter: drop-shadow(0 0 8px #34c759); } .car.right .plate { background: #1f7a35; color: #fff; }
+.car.wrong .tail { fill: #ff453a; filter: drop-shadow(0 0 8px #ff453a); } .car.wrong .plate { background: #a3141a; color: #fff; }
+.car.right svg { animation: hop .45s var(--ease-out) 2; }
+
+.foot-top { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; max-width: 1120px; margin: 0 auto; padding: 88px 20px 56px; }
+.foot-brand img { border-radius: 22.5%; }
+.foot-brand b { display: block; margin-top: 16px; font-size: 48px; line-height: 52px; letter-spacing: -.04em; }
+.foot-brand p { margin-top: 4px; color: #b4b5bd; }
+.foot nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.foot h3 { margin-bottom: 6px; font-size: 15px; line-height: 24px; letter-spacing: 0; color: #ffcc00; }
+.foot nav a { display: flex; align-items: center; min-height: 40px; color: #dcdce1; font-size: 16px; text-decoration: none; }
+.foot nav a:hover { color: #fff; text-decoration: underline; text-decoration-color: #ffcc00; text-underline-offset: 4px; }
+.legal { max-width: 1080px; margin: 0 auto; padding: 24px 0 40px; border-top: 1px solid #34363f; color: #b4b5bd; font-size: 14px; line-height: 20px; }
+
+@media (max-width: 760px) {
+  .screen { margin-top: 104px; padding: 14px; background-size: 14px 14px; } .quip { width: 80px; height: 80px; }
+  .screen::before, .screen::after { width: 12px; }
+  .sheet { min-height: 236px; gap: 16px; padding: 18px; } .sheet > img { width: 104px; }
+  .lot { grid-template-columns: 1fr 1fr; margin-top: 72px; row-gap: 20px; } .car { padding: 0 8px 20px; } .car svg { width: min(100%, 140px); }
+  .car:nth-child(3)::before { content: none; }
+  .plate { font-size: 15px; line-height: 18px; }
+  .foot-top { grid-template-columns: 1fr; gap: 40px; padding: 56px 24px 40px; } .foot nav { grid-template-columns: 1fr 1fr; } .foot nav a { min-height: 44px; }
+  .legal { margin: 0 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .drive .screen, .drive .quip, .drive .car svg { animation: none !important; transition: none; } }

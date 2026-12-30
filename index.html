@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://coda.jaybulb.com/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Coda — guess the movie or the artist from the quote">
+<meta name="twitter:title" content="Coda - guess the movie or the artist from the quote">
 <meta name="twitter:description" content="Here’s the line. Name the movie, show, game, song or book. 14,434 lines, a speed round, a daily quote, live duels and seasons.">
 <meta name="twitter:image" content="https://coda.jaybulb.com/og.png?v=2">
 <meta name="apple-itunes-app" content="app-id=6804394619">
@@ -22,108 +22,101 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="brand/tokens.css">
-<link rel="stylesheet" href="kit-tokens.css">
-<link rel="stylesheet" href="kit.css">
-<style>
-body { font-family: var(--font-brand); }
-.closing { border-top: 1px solid var(--line); }
-.closing img { display: block; margin: 0 auto var(--sp-5); }
-/* nine cells in two columns: the eighth sits above an empty half, so it keeps its rule */
-@media (min-width: 601px) and (max-width: 900px) { .cell:nth-child(8) { border-bottom: 1px solid var(--band-line); } }
-.btn-solid, .btn-solid:hover { color: #15161a; }
-.stage iframe { display: block; width: 100%; height: 100%; border: 0; background: #0f1013; }
-.foot { --scene-ink: #e0a800; }
-@media (prefers-color-scheme: dark) { .foot { --scene-ink: #ffcc00; } }
-</style>
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="footer.css">
 <script src="landing.js" defer></script>
-<link rel="stylesheet" href="hero.css">
-<script src="hero.js" defer></script>
+<script src="footer-scene.js" defer></script>
 </head>
 <body>
 
-<header class="nav" aria-label="Site">
-  <nav class="nav-links" aria-label="Main">
-    <a href="#features">Features</a>
-    <a href="#get">Get it</a>
-  </nav>
+<header class="nav">
   <a class="nav-brand" href="#top" aria-label="Coda home"><img src="icon.svg" alt="" width="28" height="28"><span>Coda</span></a>
-  <div class="nav-end">
-    <a class="nav-get" href="https://apps.apple.com/us/app/id6804394619">App Store</a>
-    <a class="btn btn-solid" href="/play.html">Play</a>
-  </div>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#get">Get it</a><a href="#drive-in">Drive-in</a></nav>
+  <a class="btn btn-solid" href="/play.html">Play</a>
 </header>
 
 <main id="top">
-<section class="hero" id="hero">
-  <div class="wrap center hero-copy">
-    <p class="label">Movies, shows, games, songs, books</p>
-    <h1>Here's the line. Name where it's from.</h1>
-    <p class="lead">14,434 lines across sixteen genres, from the 1930s to now.</p>
-    <div class="cta">
-      <a class="btn btn-solid" href="/play.html">Play in the browser</a>
-      <a class="btn btn-ghost" href="#features">See what it does</a>
-    </div>
-    <p class="fine">No sign-up, nothing to install. Dad's idea.</p>
-  </div>
-  <!-- The real game behind the copy: lines from quotes.json guessed on their own, the poster revealed on the right answer. Decoration only. -->
-  <div class="hero-bg" aria-hidden="true" inert><div class="qwall" id="qwall"></div></div>
-</section>
-
-<section class="band" id="features">
-  <div class="band-head">
-    <div class="band-copy reveal">
-      <p class="label">Every line you half remember</p>
-      <h2>Name that quote</h2>
-      <p>Pick a genre, a decade and a difficulty, or take them all.</p>
-    </div>
-  </div>
-  <div class="cells">
-    <article class="cell reveal"><p class="label">Daily</p><h3>Daily Quote</h3><p>One line a day, the same for everyone, with a day streak.</p></article>
-    <article class="cell reveal"><p class="label">Speed</p><h3>Speed round</h3><p>Ten seconds a question. The faster you answer, the bigger the multiplier.</p></article>
-    <article class="cell reveal"><p class="label">Friends</p><h3>Play with friends</h3><p>Send a challenge link, duel live, or watch a duel. Friends get their own leaderboard.</p></article>
-    <article class="cell reveal"><p class="label">Party</p><h3>Party on a big screen</h3><p>Everyone answers on their own phone. No app needed, just the browser.</p></article>
-    <article class="cell reveal"><p class="label">Packs</p><h3>Make a pack</h3><p>Your own lines, family sayings and all. Share the link and anyone can play it.</p></article>
-    <article class="cell reveal"><p class="label">Family</p><h3>Family mode</h3><p>Turn it on for kid-safe lines, checked by film and game ratings and a word list.</p></article>
-    <article class="cell reveal"><p class="label">Languages</p><h3>Twenty languages</h3><p>The web game's menus and buttons in yours, with screen reader and keyboard play built in.</p></article>
-    <article class="cell reveal"><p class="label">Quip</p><h3>Badges and stats</h3><p>Forty-seven badges drawn around Quip, your hit rate by genre and decade, and a share card for every game.</p></article>
-    <article class="cell reveal"><p class="label">Open</p><h3>Free and open source</h3><p>MIT licensed. No analytics, no tracking. Accounts are optional.</p></article>
+<section class="hero">
+  <h1>Here's the line. <span>Name where it's from.</span></h1>
+  <p class="lead">14,434 lines from movies, shows, games, songs and books. Start with this one.</p>
+  <div class="cta">
+    <a class="btn btn-solid" href="/play.html">Play in the browser</a>
+    <a class="btn btn-ghost" href="https://apps.apple.com/us/app/id6804394619">Get the app</a>
   </div>
 </section>
 
-<section class="sec plats" id="get">
-  <div class="wrap center">
-    <p class="label reveal">Get it</p>
-    <h2 class="reveal">On every screen you own</h2>
-    <p class="body reveal">A native app on iPhone, iPad and Mac with the whole bank inside, so it plays offline. Everywhere else it installs from the browser.</p>
-    <div class="plat-row">
-      <div class="reveal"><small>iOS and iPadOS</small><b>iPhone and iPad</b><p>A native app, not a wrapped web page.</p><a class="btn btn-solid" href="https://apps.apple.com/us/app/id6804394619">App Store</a></div>
-      <div class="reveal"><small>macOS</small><b>Mac</b><p>Universal binary. Apple silicon and Intel.</p><a class="btn btn-ghost" href="https://apps.apple.com/us/app/id6804394619?mt=12">App Store</a></div>
-      <div class="reveal"><small>Any browser</small><b>Web</b><p>Install it on Windows, Linux or Android from the address bar.</p><a class="btn btn-ghost" href="/play.html">Play</a></div>
-    </div>
+<!-- A round to play right here, over the poster wall the game itself plays on. landing.js fills it. -->
+<section class="stage" aria-label="Try a round">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="card" id="round">
+    <div class="card-top"><span class="pill" data-genre>Movie</span><span class="score">Streak <b data-streak>0</b></span></div>
+    <blockquote data-quote>I'm gonna make him an offer he can't refuse.</blockquote>
+    <div class="opts" data-opts><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
+    <div class="after"><p data-status aria-live="polite">Pick one.</p><button class="btn btn-solid" type="button" data-next hidden>Next line</button></div>
   </div>
 </section>
 
-<section class="sec closing">
-  <div class="wrap center reveal">
-    <picture><source srcset="brand/quip-cheer-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/quip-cheer.svg" alt="" width="160" height="160" loading="lazy"></picture>
-    <h2>Think you know every line?</h2>
-    <div class="cta"><a class="btn btn-solid" href="/play.html">Play in the browser</a></div>
+<section class="sec" id="features">
+  <h2>Know it by heart? Prove it.</h2>
+  <div class="bento">
+    <article class="reveal wide">
+      <div class="pic days" aria-hidden="true"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i class="now">S</i><i class="off">S</i></div>
+      <h3>One line a day</h3><p>The Daily Quote is the same for everyone. Get it right and your day streak grows.</p>
+    </article>
+    <article class="reveal">
+      <div class="pic" aria-hidden="true"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="run" cx="60" cy="60" r="50" pathLength="100"/><text x="60" y="73" text-anchor="middle">10</text></svg></div>
+      <h3>Ten seconds each</h3><p>In a speed round, the faster you answer, the bigger the multiplier.</p>
+    </article>
+    <article class="reveal">
+      <div class="pic duel" aria-hidden="true"><p><b>You</b><i style="--w:92%"></i></p><p><b>Dad</b><i class="b" style="--w:74%"></i></p></div>
+      <h3>Beat your dad</h3><p>Send a challenge link, duel live, or just watch. It was his idea, after all.</p>
+    </article>
+    <article class="reveal wide">
+      <div class="pic party" aria-hidden="true"><div class="tv"><q>Here's Johnny!</q></div><i></i><i class="on"></i><i></i></div>
+      <h3>Put it on the TV</h3><p>One big screen, and everyone answers on their own phone. No app needed, just the browser.</p>
+    </article>
   </div>
+  <dl class="more reveal">
+    <div><dt>Make a pack</dt><dd>Your own lines, family sayings and all. Anyone with the link can play it.</dd></div>
+    <div><dt>Family mode</dt><dd>Only kid-safe lines, checked by film and game ratings and a word list.</dd></div>
+    <div><dt>Twenty languages</dt><dd>Menus and buttons in yours, with screen reader and keyboard play built in.</dd></div>
+    <div><dt>Badges and stats</dt><dd>Forty-seven badges, your hit rate by genre and decade, and a card to share.</dd></div>
+    <div><dt>Plays offline</dt><dd>Save the genres you like and take them on the plane.</dd></div>
+    <div><dt>Open source</dt><dd>MIT licensed. No analytics, no tracking, and accounts are optional.</dd></div>
+  </dl>
+</section>
+
+<section class="sec get" id="get">
+  <h2>On every screen you own</h2>
+  <ul>
+    <li><b>iPhone and iPad</b><span>A native app that plays offline.</span><a class="btn btn-ghost" href="https://apps.apple.com/us/app/id6804394619" aria-label="Coda for iPhone and iPad on the App Store">App Store</a></li>
+    <li><b>Mac</b><span>Apple silicon and Intel.</span><a class="btn btn-ghost" href="https://apps.apple.com/us/app/id6804394619?mt=12" aria-label="Coda for Mac on the App Store">App Store</a></li>
+    <li><b>Everything else</b><span>Install it from the browser on Windows, Linux or Android.</span><a class="btn btn-ghost" href="/play.html" aria-label="Play Coda on the web">Play</a></li>
+  </ul>
 </section>
 </main>
 
-<footer class="foot" id="footer">
+<!-- The drive-in: famous last lines on the big screen, four parked cars for answers. footer-scene.js runs it. -->
+<footer class="foot">
+  <section class="drive" id="drive-in" aria-labelledby="drive-h">
+    <canvas class="footer-scene" aria-hidden="true"></canvas>
+    <h2 id="drive-h">Last lines at the drive-in</h2>
+    <p class="drive-sub">Every one of these ends its movie. Pick a car.</p>
+    <div class="screen">
+      <img class="quip" src="brand/quip-idle-dark.svg" alt="" width="96" height="96">
+      <div class="sheet"><img data-art alt="" hidden><div><blockquote data-quote>Louis, I think this is the beginning of a beautiful friendship.</blockquote><p data-status aria-live="polite"></p><button type="button" data-next hidden>Next line</button></div></div>
+    </div>
+    <div class="lot" data-opts><button class="car" type="button"><svg viewBox="0 0 160 92" aria-hidden="true"><path class="lines" d="M28 74v12h18V74M114 74v12h18V74"/><path class="body" d="M38 44Q44 16 60 14H100Q116 16 122 44H134Q146 46 146 58V72Q146 78 140 78H20Q14 78 14 72V58Q14 46 26 44Z"/><path class="win" d="M50 44Q54 24 63 23H97Q106 24 110 44Z"/><circle class="head" cx="64" cy="33" r="7"/><circle class="head" cx="94" cy="34" r="6"/><path class="head" d="M53 47q0-9 11-9t11 9zM84 47q0-8 10-8t10 8z"/><path class="lines" d="M34 68h92"/><rect class="tail" x="22" y="52" width="20" height="9" rx="4"/><rect class="tail" x="118" y="52" width="20" height="9" rx="4"/></svg><span class="plate" data-label></span></button><button class="car" type="button"><svg viewBox="0 0 160 92" aria-hidden="true"><path class="lines" d="M28 74v12h18V74M114 74v12h18V74"/><path class="board" d="M22 7Q80-3 138 7Q80 14 22 7Z"/><path class="lines" d="M50 8v7M110 8v7"/><path class="body" d="M32 44L38 18Q40 14 46 14H114Q120 14 122 18L128 44Q144 45 144 56V72Q144 78 138 78H22Q16 78 16 72V56Q16 45 32 44Z"/><path class="win" d="M44 44L49 25Q50 23 53 23H107Q110 23 111 25L116 44Z"/><circle class="head" cx="64" cy="33" r="7"/><circle class="head" cx="94" cy="34" r="6"/><path class="head" d="M53 47q0-9 11-9t11 9zM84 47q0-8 10-8t10 8z"/><path class="lines" d="M34 68h92"/><rect class="tail" x="22" y="52" width="20" height="9" rx="4"/><rect class="tail" x="118" y="52" width="20" height="9" rx="4"/></svg><span class="plate" data-label></span></button><button class="car" type="button"><svg viewBox="0 0 160 92" aria-hidden="true"><path class="lines" d="M28 74v12h18V74M114 74v12h18V74"/><path class="body" d="M38 46Q42 10 80 10Q118 10 122 46Q144 48 144 64V72Q144 78 138 78H22Q16 78 16 72V64Q16 48 38 46Z"/><path class="win" d="M52 45Q55 21 80 21Q105 21 108 45Z"/><circle class="head" cx="64" cy="33" r="7"/><circle class="head" cx="94" cy="34" r="6"/><path class="head" d="M53 47q0-9 11-9t11 9zM84 47q0-8 10-8t10 8z"/><path class="lines" d="M34 68h92"/><rect class="tail" x="22" y="52" width="20" height="9" rx="4"/><rect class="tail" x="118" y="52" width="20" height="9" rx="4"/></svg><span class="plate" data-label></span></button><button class="car" type="button"><svg viewBox="0 0 160 92" aria-hidden="true"><path class="lines" d="M28 74v12h18V74M114 74v12h18V74"/><path class="body" d="M24 14Q24 5 34 5H126Q136 5 136 14V72Q136 78 130 78H30Q24 78 24 72Z"/><path class="win" d="M36 22Q36 16 42 16H118Q124 16 124 22V45H36Z"/><circle class="head" cx="64" cy="33" r="7"/><circle class="head" cx="94" cy="34" r="6"/><path class="head" d="M53 47q0-9 11-9t11 9zM84 47q0-8 10-8t10 8z"/><path class="lines" d="M34 68h92"/><rect class="tail" x="22" y="52" width="20" height="9" rx="4"/><rect class="tail" x="118" y="52" width="20" height="9" rx="4"/></svg><span class="plate" data-label></span></button></div>
+  </section>
   <div class="foot-top">
-    <div class="foot-brand"><img src="icon.svg" alt="" width="40" height="40"><b>Coda</b><p>Here's the line. Name where it's from.</p></div>
-    <nav class="foot-cols" aria-label="Footer">
-      <div><p class="label">Coda</p><a href="/play.html">Play</a><a href="https://apps.apple.com/us/app/id6804394619">iPhone app</a><a href="https://apps.apple.com/us/app/id6804394619?mt=12">Mac app</a><a href="/roadmap">Roadmap</a></div>
-      <div><p class="label">Source</p><a href="https://github.com/nulljosh/coda">GitHub</a><a href="https://github.com/nulljosh/coda/blob/main/docs/API.md">API</a><a href="https://github.com/nulljosh/coda/issues">Report a bug</a><a href="brand/">Brand kit</a></div>
-      <div><p class="label">More</p><a href="/privacy.html">Privacy</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
+    <div class="foot-brand"><img src="icon.svg" alt="" width="56" height="56"><b>Coda</b><p>Here's the line. Name where it's from.</p></div>
+    <nav aria-label="Footer">
+      <div><h3>Play</h3><a href="/play.html">In the browser</a><a href="/play.html?daily">Daily Quote</a><a href="https://apps.apple.com/us/app/id6804394619">iPhone and iPad</a><a href="https://apps.apple.com/us/app/id6804394619?mt=12">Mac</a></div>
+      <div><h3>Source</h3><a href="https://github.com/nulljosh/coda">GitHub</a><a href="https://github.com/nulljosh/coda/blob/main/docs/API.md">API</a><a href="https://github.com/nulljosh/coda/issues">Report a bug</a><a href="/roadmap">Roadmap</a></div>
+      <div><h3>More</h3><a href="brand/">Brand kit</a><a href="/privacy.html">Privacy</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
     </nav>
   </div>
   <p class="legal">&copy; 2026 Joshua Trommel &middot; MIT License &middot; Made in Vancouver, BC</p>
-  <canvas class="footer-scene" aria-hidden="true"></canvas>
 </footer>
-<script src="footer-scene.js" defer></script>
 </body>
 </html>
