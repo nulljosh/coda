@@ -6,7 +6,7 @@ const root = new URL('../dist', import.meta.url).pathname;
 const types = { js: 'text/javascript', json: 'application/json', css: 'text/css', svg: 'image/svg+xml', html: 'text/html', woff2: 'font/woff2' };
 const srv = http.createServer((q, r) => { let f = path.join(root, q.url.split('?')[0]); if (!path.extname(f)) f += '.html'; fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': types[path.extname(f).slice(1)] || 'text/plain' }); r.end(d); }); }).listen(0);
 const axe = fs.readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
-const b = await chromium.launch({ executablePath: process.env.HOME + '/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell' });
+const b = await chromium.launch({ channel: 'chrome' });
 const all = new Map();
 const scheme = process.argv[2] || 'light';
 try {
