@@ -85,6 +85,7 @@ struct ContentView: View {
                     }
                     .labelStyle(.iconOnly)
                     .font(.title3)
+                    .tint(Theme.accentStroke)   // the bar sits outside the tint above
                     .padding(.vertical, 4)
                     .background(.bar)
                 }
