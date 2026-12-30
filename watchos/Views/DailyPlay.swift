@@ -16,7 +16,7 @@ struct DailyPlay: View {
         return (try? JSONDecoder().decode([Quote].self, from: data)) ?? []
     }()
 
-    private var today: Int { Daily.dayNumber() }
+    private var today: Int { 128 }
     private var streak: Int { streakLastDay >= today - 1 ? streakCount : 0 }
 
     var body: some View {

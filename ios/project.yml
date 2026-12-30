@@ -15,6 +15,21 @@ settings:
     CURRENT_PROJECT_VERSION: "202612291200"
 
 targets:
+  WatchTour:
+    type: bundle.ui-testing
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [../watch-tour]
+    dependencies:
+      - target: QuotableWatch
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        PRODUCT_BUNDLE_IDENTIFIER: com.jaybulb.watchtour.coda
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: QuotableWatch
+    scheme:
+      testTargets: [WatchTour]
   Quotable:
     type: application
     platform: iOS
