@@ -47,3 +47,24 @@ jobs:
           build iOS "$IOS"; build macOS "$MAC"; ls -laR "$OUT"
       - uses: actions/upload-artifact@v4
         with: { name: store, path: out }
+
+  watch:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen
+      - name: Watch picture
+        run: |
+          export DEVELOPER_DIR=$(ls -d /Applications/Xcode_2*.app | grep -vi beta | sort -V | tail -1)
+          (cd ios && xcodegen --quiet)
+          xcodebuild build -quiet -project ios/Quotable.xcodeproj -scheme Quotable -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO
+          APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Coda.app"
+          W=$(xcrun simctl list devices available | grep -m1 "Apple Watch Ultra" | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$W"; xcrun simctl bootstatus "$W" -b > /dev/null
+          xcrun simctl install "$W" "$APP/Watch/Coda.app"
+          mkdir -p shots
+          xcrun simctl launch "$W" com.heyitsmejosh.quotable.watchos; sleep 45
+          xcrun simctl io "$W" screenshot shots/watch-1.png
+      - uses: actions/upload-artifact@v4
+        with: { name: watch, path: shots }
