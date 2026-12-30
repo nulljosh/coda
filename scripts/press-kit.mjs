@@ -49,7 +49,7 @@ try {
   const web = process.argv[4] || `${root}screenshots/web`;
   for (const [name, path, start] of [['01-landing', '/'], ['02-menu', '/play'], ['03-question', '/play', '#start-normal'], ['04-speed-round', '/play', '#start-speed']]) {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
-    await ctx.addInitScript(([s]) => { localStorage.setItem('quotestreak_badges', JSON.stringify(s)); localStorage.setItem('quotestreak_family', String(location.pathname !== '/play' ? false : true)); }, [seed]);
+    await ctx.addInitScript(([s, f]) => { localStorage.setItem('quotestreak_badges', JSON.stringify(s)); localStorage.setItem('quotestreak_family', String(f)); }, [seed, !!start]);   // family only mid-round, so the menu has no banner
     const p = await ctx.newPage();
     await p.goto(site + path);
     if (path === '/play') await ready(p); else await p.waitForTimeout(3000);

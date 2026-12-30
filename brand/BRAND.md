@@ -5,7 +5,7 @@ A quote mark on a streak. Coda is a quick, loud game, so the brand is a cinema m
 The live kit is at `brand/index.html` (coda.jaybulb.com/brand/).
 
 ## The mark
-Two opening quote marks, ball low and tail sweeping up, leaning forward with three speed lines behind them. Marquee yellow on a night-ink tile. No text, no outline, no emblem.
+The app icon (2026-12-28) is a full-tile clapperboard over two yellow opening quote marks on night ink. The mark on its own is two opening quote marks, ball low and tail sweeping up, leaning forward with three speed lines behind them. No text, no outline, no emblem.
 
 - `../Coda.icon` is the source of truth (Icon Composer), wired into the iOS and macOS targets as the app icon. The asset catalogs hold a flattened fallback.
 - `../icon.svg` is the flat copy for READMEs (80 px). `icon-1024.png` is the App Store icon, no alpha. `icon-tile.svg` is the square master the web icons are cut from.

@@ -18,7 +18,7 @@ Pick from four or type it in. Filter by genre, decade and difficulty. Play the D
 
 Play with people: send a friend a challenge link, duel live, or put it on a big screen for a party where everyone answers on their phone. Make your own pack of family sayings and share it as a link.
 
-Family mode keeps it safe for kids. Screen readers, keyboard play and twenty languages are built in. Web, iPhone, iPad, Mac, Apple TV, Watch and Vision Pro, on one account.
+Family mode keeps it safe for kids. Screen readers, keyboard play and twenty languages are built in. Web, iPhone, iPad and Mac, on one account.
 
 ## Run
 
