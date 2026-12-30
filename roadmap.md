@@ -138,7 +138,6 @@ from `game.js` at game over.
 - [ ] QA
 
 ## Ingested 2026-10-16
-- [ ] Stale App Store screenshots. The saved set still says Quotestreak. `gh workflow run shots.yml` retakes it on a GitHub Mac (artifact "shots"), so nobody has to run it at home: look at the twelve pictures and commit them over `screenshots/ios` and `screenshots/mac`. Do not upload them. (screenshot: notes/attachments/2026-10-16/app-store-screenshots-3.png)
 
 ## Ingested 2026-10-26
 
@@ -153,7 +152,6 @@ from `game.js` at game over.
 ## Ingested 2026-11-08
 
 ## Ingested 2026-11-16
-- [ ] (Coda) Take new App Store, web and press screenshots. The saved ones still say Quotestreak.
 
 ## Ingested 2026-11-23
 
